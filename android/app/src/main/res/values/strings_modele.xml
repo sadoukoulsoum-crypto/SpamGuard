@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_modele">À propos du modèle</string>
+    <string name="titre_modele">À propos du modèle</string>
+    <string name="lbl_algorithme">Algorithme</string>
+    <string name="lbl_exactitude">Exactitude</string>
+    <string name="lbl_precision">Précision (spam)</string>
+    <string name="lbl_rappel">Rappel (spam)</string>
+    <string name="lbl_f1">F1 (spam)</string>
+    <string name="lbl_nb_train">SMS d\'entraînement</string>
+    <string name="lbl_nb_test">SMS de test</string>
+    <string name="lbl_date">Date d\'entraînement</string>
+    <string name="aide_metriques">Précision : parmi les SMS signalés spam, part de vrais spams. Rappel : parmi les vrais spams, part détectée. F1 : moyenne harmonique des deux.</string>
+</resources>
