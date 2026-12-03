@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="spam_fond">#FDECEA</color>
-    <color name="spam_texte">#B3261E</color>
-    <color name="ham_fond">#E6F4EA</color>
-    <color name="ham_texte">#1E6B3A</color>
-    <color name="erreur_fond">#FFF4E5</color>
-    <color name="erreur_texte">#8A4B00</color>
-</resources>
