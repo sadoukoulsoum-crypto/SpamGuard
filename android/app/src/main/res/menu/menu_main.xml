@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Menu de la barre d'outils. Les étapes 5 (Historique) et 6 (À propos du modèle)
-     y ajoutent chacune un <item> : c'est la source du conflit Git à résoudre. -->
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_modele"
+        android:title="@string/menu_modele"
+        app:showAsAction="never" />
 
 </menu>

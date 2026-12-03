@@ -1,7 +1,9 @@
 package com.supptic.spamguard.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
 
@@ -70,6 +72,15 @@ public class MainActivity extends AppCompatActivity {
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
         return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_modele) {
+            startActivity(new Intent(this, ModeleActivity.class));
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     /** Une seule méthode pour les trois états : chargement / succès / erreur. */
