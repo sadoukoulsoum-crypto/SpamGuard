@@ -1,100 +1,111 @@
 package com.supptic.spamguard.ui;
 
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.DrawableRes;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.progressindicator.CircularProgressIndicator;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
+import com.google.android.material.snackbar.Snackbar;
 import com.supptic.spamguard.R;
-import com.supptic.spamguard.model.ModeleInfo;
-import com.supptic.spamguard.model.Resultat;
-import com.supptic.spamguard.viewmodel.ModeleViewModel;
+import com.supptic.spamguard.model.InfosModele;
+import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
-import java.util.Locale;
-
-/** Écran « À propos du modèle » : affiche les métriques de GET /api/modele. */
+/** Écran « À propos du modèle » : métriques de GET /api/modele. */
 public class ModeleActivity extends AppCompatActivity {
 
-    private ModeleViewModel viewModel;
-
-    private CircularProgressIndicator progress;
-    private MaterialCardView carteErreur;
-    private MaterialCardView carteMetriques;
-    private TextView txtErreur;
-    private TextView txtAide;
+    private AnalyseViewModel viewModel;
+    private LinearProgressIndicator progress;
+    private View contenu;
+    private LinearLayout listeMetriques;
+    private LinearLayout listeDonnees;
+    private TextView tvAlgorithme;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_modele);
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
+        MaterialToolbar toolbar = findViewById(R.id.toolbarModele);
+        toolbar.setNavigationOnClickListener(v -> finish());
 
-        progress = findViewById(R.id.progress);
-        carteErreur = findViewById(R.id.carteErreur);
-        carteMetriques = findViewById(R.id.carteMetriques);
-        txtErreur = findViewById(R.id.txtErreur);
-        txtAide = findViewById(R.id.txtAide);
+        progress = findViewById(R.id.progressModele);
+        contenu = findViewById(R.id.contenu);
+        listeMetriques = findViewById(R.id.listeMetriques);
+        listeDonnees = findViewById(R.id.listeDonnees);
+        tvAlgorithme = findViewById(R.id.tvAlgorithme);
 
-        viewModel = new ViewModelProvider(this).get(ModeleViewModel.class);
+        viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
+        viewModel.getInfos().observe(this, resultat -> {
+            switch (resultat.etat) {
+                case CHARGEMENT:
+                    progress.setVisibility(View.VISIBLE);
+                    contenu.setVisibility(View.GONE);
+                    break;
+                case SUCCES:
+                    progress.setVisibility(View.GONE);
+                    afficher(resultat.donnees);
+                    contenu.setVisibility(View.VISIBLE);
+                    break;
+                case ERREUR:
+                    progress.setVisibility(View.GONE);
+                    Snackbar.make(findViewById(R.id.racineModele), resultat.message,
+                                    Snackbar.LENGTH_INDEFINITE)
+                            .setAction(R.string.reessayer, v -> viewModel.chargerInfos())
+                            .show();
+                    break;
+            }
+        });
 
-        findViewById(R.id.btnReessayer).setOnClickListener(v -> viewModel.charger(true));
-        viewModel.getModele().observe(this, this::afficher);
-        viewModel.charger(false);
-    }
-
-    @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
-    }
-
-    private void afficher(Resultat<ModeleInfo> r) {
-        progress.setVisibility(View.GONE);
-        carteErreur.setVisibility(View.GONE);
-        carteMetriques.setVisibility(View.GONE);
-        txtAide.setVisibility(View.GONE);
-
-        if (r == null) {
-            return;
-        }
-        switch (r.getEtat()) {
-            case CHARGEMENT:
-                progress.setVisibility(View.VISIBLE);
-                break;
-            case SUCCES:
-                remplir(r.getDonnees());
-                carteMetriques.setVisibility(View.VISIBLE);
-                txtAide.setVisibility(View.VISIBLE);
-                break;
-            case ERREUR:
-                txtErreur.setText(r.getMessage());
-                carteErreur.setVisibility(View.VISIBLE);
-                break;
+        // Chargement au premier affichage seulement (pas à chaque rotation)
+        if (viewModel.getInfos().getValue() == null) {
+            viewModel.chargerInfos();
         }
     }
 
-    private void remplir(ModeleInfo m) {
-        ((TextView) findViewById(R.id.valAlgo)).setText(m.getAlgorithme());
-        ((TextView) findViewById(R.id.valExactitude)).setText(pourcent(m.getExactitude()));
-        ((TextView) findViewById(R.id.valPrecision)).setText(pourcent(m.getPrecisionSpam()));
-        ((TextView) findViewById(R.id.valRappel)).setText(pourcent(m.getRappelSpam()));
-        ((TextView) findViewById(R.id.valF1)).setText(pourcent(m.getF1Spam()));
-        ((TextView) findViewById(R.id.valNbTrain)).setText(String.valueOf(m.getNbEntrainement()));
-        ((TextView) findViewById(R.id.valNbTest)).setText(String.valueOf(m.getNbTest()));
-        ((TextView) findViewById(R.id.valDate)).setText(m.getDateEntrainement());
+    private void afficher(InfosModele m) {
+        tvAlgorithme.setText(m.getAlgorithme());
+
+        listeMetriques.removeAllViews();
+        ajouterMetrique(R.string.metrique_exactitude, R.string.aide_exactitude, m.getExactitude());
+        ajouterMetrique(R.string.metrique_precision, R.string.aide_precision, m.getPrecisionSpam());
+        ajouterMetrique(R.string.metrique_rappel, R.string.aide_rappel, m.getRappelSpam());
+        ajouterMetrique(R.string.metrique_f1, R.string.aide_f1, m.getF1Spam());
+
+        listeDonnees.removeAllViews();
+        ajouterDonnee(R.drawable.ic_dataset,
+                getString(R.string.nb_entrainement_format, m.getNbEntrainement()));
+        ajouterDonnee(R.drawable.ic_insights,
+                getString(R.string.nb_test_format, m.getNbTest()));
+        ajouterDonnee(R.drawable.ic_calendar,
+                getString(R.string.date_format, m.getDateEntrainement()));
     }
 
-    private String pourcent(double valeur) {
-        return String.format(Locale.FRANCE, "%.1f %%", valeur * 100);
+    private void ajouterMetrique(@StringRes int libelle, @StringRes int aide, double valeur) {
+        int pourcent = (int) Math.round(valeur * 100);
+        View ligne = LayoutInflater.from(this).inflate(R.layout.item_metrique, listeMetriques, false);
+        ((TextView) ligne.findViewById(R.id.tvLibelle)).setText(libelle);
+        ((TextView) ligne.findViewById(R.id.tvAide)).setText(aide);
+        ((TextView) ligne.findViewById(R.id.tvValeur))
+                .setText(getString(R.string.pourcentage_format, pourcent));
+        LinearProgressIndicator barre = ligne.findViewById(R.id.barre);
+        barre.setProgressCompat(0, false);
+        barre.setProgressCompat(pourcent, true);
+        listeMetriques.addView(ligne);
+    }
+
+    private void ajouterDonnee(@DrawableRes int icone, String texte) {
+        View ligne = LayoutInflater.from(this).inflate(R.layout.item_donnee, listeDonnees, false);
+        ((ImageView) ligne.findViewById(R.id.ivIcone)).setImageResource(icone);
+        ((TextView) ligne.findViewById(R.id.tvTexte)).setText(texte);
+        listeDonnees.addView(ligne);
     }
 }
