@@ -12,8 +12,12 @@ public class AnalyseViewModel extends ViewModel {
 
     private static final int LONGUEUR_MAX = 1000;
 
-    private final SpamRepository repository = SpamRepository.getInstance();
+    private final SpamRepository repository;
     private final MutableLiveData<Resultat<AnalyseResponse>> resultat = new MutableLiveData<>();
+
+    public AnalyseViewModel() {
+        this.repository = SpamRepository.getInstance();
+    }
 
     public LiveData<Resultat<AnalyseResponse>> getResultat() {
         return resultat;

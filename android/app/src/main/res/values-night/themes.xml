@@ -3,4 +3,6 @@
     <style name="Base.Theme.SpamGuard" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
     </style>
+
+    <style name="Theme.SpamGuard" parent="Base.Theme.SpamGuard" />
 </resources>

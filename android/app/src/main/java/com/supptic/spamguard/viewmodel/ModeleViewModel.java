@@ -10,8 +10,12 @@ import com.supptic.spamguard.model.Resultat;
 
 public class ModeleViewModel extends ViewModel {
 
-    private final SpamRepository repository = SpamRepository.getInstance();
+    private final SpamRepository repository;
     private final MutableLiveData<Resultat<ModeleInfo>> modele = new MutableLiveData<>();
+
+    public ModeleViewModel() {
+        this.repository = SpamRepository.getInstance();
+    }
 
     public LiveData<Resultat<ModeleInfo>> getModele() {
         return modele;
