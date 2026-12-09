@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="erreur_fond">#FFF4E5</color>
+    <color name="erreur_texte">#8A4B00</color>
+    <color name="ham_fond">#E6F4EA</color>
+    <color name="ham_texte">#1E6B3A</color>
+    <color name="spam_fond">#FDECEA</color>
+    <color name="spam_texte">#B3261E</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="aide_metriques">Précision : parmi les SMS signalés spam, part de vrais spams. Rappel : parmi les vrais spams, part détectée. F1 : moyenne harmonique des deux.</string>
+    <string name="app_name">SpamGuard</string>
+    <string name="bouton_analyser">Analyser</string>
+    <string name="bouton_reessayer">Réessayer</string>
+    <string name="detail_proba">Probabilité de spam : %1$s</string>
+    <string name="hint_sms">Collez le SMS à vérifier</string>
+    <string name="lbl_algorithme">Algorithme</string>
+    <string name="lbl_date">Date d\'entraînement</string>
+    <string name="lbl_exactitude">Exactitude</string>
+    <string name="lbl_f1">F1 (spam)</string>
+    <string name="lbl_nb_test">SMS de test</string>
+    <string name="lbl_nb_train">SMS d\'entraînement</string>
+    <string name="lbl_precision">Précision (spam)</string>
+    <string name="lbl_rappel">Rappel (spam)</string>
+    <string name="menu_modele">À propos du modèle</string>
+    <string name="note_langue">Le modèle est entraîné sur des SMS en anglais : il reconnaît mal les arnaques en français.</string>
+    <string name="titre_analyse">SpamGuard</string>
+    <string name="titre_modele">À propos du modèle</string>
+    <string name="verdict_ham">✔ Message normal</string>
+    <string name="verdict_spam">⚠ Arnaque probable</string>
+    <style name="Base.Theme.SpamGuard" parent="Theme.Material3.DayNight.NoActionBar">
+        
+    </style>
+    <style name="LibelleMetrique">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:alpha">0.75</item>
+    </style>
+    <style name="LigneMetrique">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+    <style name="Theme.SpamGuard" parent="Base.Theme.SpamGuard"/>
+    <style name="ValeurMetrique">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

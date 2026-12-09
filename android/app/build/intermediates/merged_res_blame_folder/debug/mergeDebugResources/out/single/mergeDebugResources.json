@@ -1,0 +1,46 @@
+[
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\mipmap_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\mipmap\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\mipmap_ic_launcher.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\mipmap\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\layout_activity_modele.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\layout\\activity_modele.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\xml\\data_extraction_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\xml\\backup_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-debug-32:\\menu_menu_main.xml.flat",
+        "source": "C:\\Users\\HP LAPTOP\\.gradle\\daemon\\8.10.2\\com.supptic.spamguard.app-main-34:\\menu\\menu_main.xml"
+    }
+]
