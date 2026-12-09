@@ -8,25 +8,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.progressindicator.CircularProgressIndicator;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.supptic.spamguard.R;
-import com.supptic.spamguard.model.ModeleInfo;
-import com.supptic.spamguard.model.Resultat;
-import com.supptic.spamguard.viewmodel.ModeleViewModel;
+import com.supptic.spamguard.model.InfosModele;
+import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
 import java.util.Locale;
 
-/** Écran « À propos du modèle » : affiche les métriques de GET /api/modele. */
 public class ModeleActivity extends AppCompatActivity {
-
-    private ModeleViewModel viewModel;
-
-    private CircularProgressIndicator progress;
-    private MaterialCardView carteErreur;
-    private MaterialCardView carteMetriques;
-    private TextView txtErreur;
-    private TextView txtAide;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,67 +23,58 @@ public class ModeleActivity extends AppCompatActivity {
         setContentView(R.layout.activity_modele);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
+        toolbar.setNavigationOnClickListener(v -> finish());
 
-        progress = findViewById(R.id.progress);
-        carteErreur = findViewById(R.id.carteErreur);
-        carteMetriques = findViewById(R.id.carteMetriques);
-        txtErreur = findViewById(R.id.txtErreur);
-        txtAide = findViewById(R.id.txtAide);
+        View contenu = findViewById(R.id.contenu);
+        View progress = findViewById(R.id.progress);
+        View layoutErreur = findViewById(R.id.layoutErreur);
 
-        viewModel = new ViewModelProvider(this).get(ModeleViewModel.class);
+        AnalyseViewModel viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
+        viewModel.getInfos().observe(this, resultat -> {
+            progress.setVisibility(resultat.etat == com.supptic.spamguard.data.Resultat.Etat.CHARGEMENT
+                    ? View.VISIBLE : View.GONE);
+            switch (resultat.etat) {
+                case CHARGEMENT:
+                    layoutErreur.setVisibility(View.GONE);
+                    break;
+                case SUCCES:
+                    contenu.setVisibility(View.VISIBLE);
+                    afficher(resultat.donnees);
+                    break;
+                case ERREUR:
+                    ((TextView) findViewById(R.id.tvErreur)).setText(resultat.message);
+                    layoutErreur.setVisibility(View.VISIBLE);
+                    break;
+            }
+        });
 
-        findViewById(R.id.btnReessayer).setOnClickListener(v -> viewModel.charger(true));
-        viewModel.getModele().observe(this, this::afficher);
-        viewModel.charger(false);
+        findViewById(R.id.btnReessayer).setOnClickListener(v -> viewModel.chargerInfos());
+        if (viewModel.getInfos().getValue() == null) viewModel.chargerInfos();   // pas après une rotation
     }
 
-    @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
+    private void afficher(InfosModele m) {
+        ((TextView) findViewById(R.id.tvAlgorithme)).setText(m.getAlgorithme());
+        ((TextView) findViewById(R.id.tvDate)).setText(getString(R.string.date_format, m.getDateEntrainement()));
+
+        remplirTuile(R.id.tuileExactitude, R.string.metrique_exactitude, R.string.aide_exactitude, m.getExactitude());
+        remplirTuile(R.id.tuilePrecision, R.string.metrique_precision, R.string.aide_precision, m.getPrecisionSpam());
+        remplirTuile(R.id.tuileRappel, R.string.metrique_rappel, R.string.aide_rappel, m.getRappelSpam());
+        remplirTuile(R.id.tuileF1, R.string.metrique_f1, R.string.aide_f1, m.getF1Spam());
+
+        ((TextView) findViewById(R.id.tvNbEntrainement))
+                .setText(getString(R.string.nb_entrainement_format, m.getNbEntrainement()));
+        ((TextView) findViewById(R.id.tvNbTest))
+                .setText(getString(R.string.nb_test_format, m.getNbTest()));
     }
 
-    private void afficher(Resultat<ModeleInfo> r) {
-        progress.setVisibility(View.GONE);
-        carteErreur.setVisibility(View.GONE);
-        carteMetriques.setVisibility(View.GONE);
-        txtAide.setVisibility(View.GONE);
-
-        if (r == null) {
-            return;
-        }
-        switch (r.getEtat()) {
-            case CHARGEMENT:
-                progress.setVisibility(View.VISIBLE);
-                break;
-            case SUCCES:
-                remplir(r.getDonnees());
-                carteMetriques.setVisibility(View.VISIBLE);
-                txtAide.setVisibility(View.VISIBLE);
-                break;
-            case ERREUR:
-                txtErreur.setText(r.getMessage());
-                carteErreur.setVisibility(View.VISIBLE);
-                break;
-        }
-    }
-
-    private void remplir(ModeleInfo m) {
-        ((TextView) findViewById(R.id.valAlgo)).setText(m.getAlgorithme());
-        ((TextView) findViewById(R.id.valExactitude)).setText(pourcent(m.getExactitude()));
-        ((TextView) findViewById(R.id.valPrecision)).setText(pourcent(m.getPrecisionSpam()));
-        ((TextView) findViewById(R.id.valRappel)).setText(pourcent(m.getRappelSpam()));
-        ((TextView) findViewById(R.id.valF1)).setText(pourcent(m.getF1Spam()));
-        ((TextView) findViewById(R.id.valNbTrain)).setText(String.valueOf(m.getNbEntrainement()));
-        ((TextView) findViewById(R.id.valNbTest)).setText(String.valueOf(m.getNbTest()));
-        ((TextView) findViewById(R.id.valDate)).setText(m.getDateEntrainement());
-    }
-
-    private String pourcent(double valeur) {
-        return String.format(Locale.FRANCE, "%.1f %%", valeur * 100);
+    /** Remplit une tuile incluse : 0.9781 -> "97,8 %" + jauge à 98. */
+    private void remplirTuile(int idTuile, int libelle, int aide, double valeur) {
+        View tuile = findViewById(idTuile);
+        ((TextView) tuile.findViewById(R.id.tvValeur))
+                .setText(String.format(Locale.FRANCE, "%.1f %%", valeur * 100));
+        ((TextView) tuile.findViewById(R.id.tvLibelle)).setText(libelle);
+        ((TextView) tuile.findViewById(R.id.tvAide)).setText(aide);
+        ((LinearProgressIndicator) tuile.findViewById(R.id.barre))
+                .setProgressCompat((int) Math.round(valeur * 100), true);
     }
 }

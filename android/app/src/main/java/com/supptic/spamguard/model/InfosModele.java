@@ -2,28 +2,16 @@ package com.supptic.spamguard.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Réponse de GET /api/modele (contenu de metrics.json). */
-public class ModeleInfo {
+public class InfosModele {
+
     private String algorithme;
     private double exactitude;
-
-    @SerializedName("precision_spam")
-    private double precisionSpam;
-
-    @SerializedName("rappel_spam")
-    private double rappelSpam;
-
-    @SerializedName("f1_spam")
-    private double f1Spam;
-
-    @SerializedName("nb_entrainement")
-    private int nbEntrainement;
-
-    @SerializedName("nb_test")
-    private int nbTest;
-
-    @SerializedName("date_entrainement")
-    private String dateEntrainement;
+    @SerializedName("precision_spam")    private double precisionSpam;
+    @SerializedName("rappel_spam")       private double rappelSpam;
+    @SerializedName("f1_spam")           private double f1Spam;
+    @SerializedName("nb_entrainement")   private int nbEntrainement;
+    @SerializedName("nb_test")           private int nbTest;
+    @SerializedName("date_entrainement") private String dateEntrainement;
 
     public String getAlgorithme() { return algorithme; }
     public double getExactitude() { return exactitude; }

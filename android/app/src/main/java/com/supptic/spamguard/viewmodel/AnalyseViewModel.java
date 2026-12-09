@@ -4,14 +4,19 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.supptic.spamguard.data.SpamRepository;
-import com.supptic.spamguard.model.AnalyseResponse;
-import com.supptic.spamguard.model.Resultat;
+import com.supptic.spamguard.data.AnalyseRepository;
+import com.supptic.spamguard.data.Resultat;
+import com.supptic.spamguard.model.Analyse;
+import com.supptic.spamguard.model.InfosModele;
+import com.supptic.spamguard.model.ReponseAnalyse;
+
+import java.util.List;
 
 public class AnalyseViewModel extends ViewModel {
 
-    private static final int LONGUEUR_MAX = 1000;
+    private final AnalyseRepository repository = AnalyseRepository.getInstance();
 
+<<<<<<< HEAD
     private final SpamRepository repository;
     private final MutableLiveData<Resultat<AnalyseResponse>> resultat = new MutableLiveData<>();
 
@@ -21,16 +26,29 @@ public class AnalyseViewModel extends ViewModel {
 
     public LiveData<Resultat<AnalyseResponse>> getResultat() {
         return resultat;
+=======
+    private final MutableLiveData<Resultat<ReponseAnalyse>> analyse = new MutableLiveData<>();
+    private final MutableLiveData<Resultat<InfosModele>> infos = new MutableLiveData<>();
+
+    // ----- Analyse (MainActivity) -----
+    public LiveData<Resultat<ReponseAnalyse>> getAnalyse() { return analyse; }
+
+    public void analyser(String texte) {
+        analyse.setValue(Resultat.chargement());
+        repository.analyser(texte, analyse::setValue);
+>>>>>>> origin/develop
     }
 
-    /** Valide le texte localement (même règle que l'API) puis lance l'analyse. */
-    public void analyser(String texte) {
-        String propre = texte == null ? "" : texte.trim();
-        if (propre.isEmpty() || propre.length() > LONGUEUR_MAX) {
-            resultat.setValue(Resultat.erreur(
-                    "Le texte doit contenir entre 1 et " + LONGUEUR_MAX + " caractères."));
-            return;
-        }
-        repository.analyser(propre, resultat);
+    // ----- Historique (HistoriqueActivity) -----
+    public LiveData<List<Analyse>> getHistorique() { return repository.getHistorique(); }
+
+    public void viderHistorique() { repository.viderHistorique(); }
+
+    // ----- Infos du modèle (ModeleActivity) -----
+    public LiveData<Resultat<InfosModele>> getInfos() { return infos; }
+
+    public void chargerInfos() {
+        infos.setValue(Resultat.chargement());
+        repository.infosModele(infos::setValue);
     }
 }
