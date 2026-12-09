@@ -1,6 +1,6 @@
 package com.supptic.spamguard;
 
-import com.supptic.spamguard.data.SpamRepository;
+import com.supptic.spamguard.data.AnalyseRepository;
 import com.supptic.spamguard.network.RetrofitClient;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
@@ -15,14 +15,14 @@ public class InitializationTest {
     }
 
     @Test
-    public void testSpamRepository() {
-        assertNotNull(SpamRepository.getInstance());
+    public void testAnalyseRepository() {
+        assertNotNull(AnalyseRepository.getInstance());
     }
 
     @Test
     public void testAnalyseViewModel() {
         AnalyseViewModel viewModel = new AnalyseViewModel();
         assertNotNull(viewModel);
-        assertNotNull(viewModel.getResultat());
+        assertNotNull(viewModel.getAnalyse());
     }
 }
