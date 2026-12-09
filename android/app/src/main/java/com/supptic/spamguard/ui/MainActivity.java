@@ -23,6 +23,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
 import com.supptic.spamguard.R;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
@@ -39,38 +40,38 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-<<<<<<< HEAD
+
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         if (toolbar != null) {
             setSupportActionBar(toolbar);
+            toolbar.setOnMenuItemClickListener(item -> {
+                if (item.getItemId() == R.id.action_modele) {
+                    startActivity(new Intent(this, ModeleActivity.class));
+                    return true;
+                }
+                return false;
+            });
         }
 
-        champTexte = findViewById(R.id.champTexte);
-=======
         tilMessage = findViewById(R.id.tilMessage);
->>>>>>> origin/develop
         btnAnalyser = findViewById(R.id.btnAnalyser);
         progress = findViewById(R.id.progress);
         cardResultat = findViewById(R.id.cardResultat);
-
-        // Menu de la barre (entrée « À propos du modèle » : étape 6)
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.action_modele) {
-                startActivity(new Intent(this, ModeleActivity.class));
-                return true;
-            }
-            return false;
-        });
 
         // Bouton Coller
         findViewById(R.id.btnColler).setOnClickListener(v -> collerDepuisPressePapiers());
 
         // Exemples
-        findViewById(R.id.chipArnaque).setOnClickListener(v ->
-                tilMessage.getEditText().setText(R.string.texte_exemple_arnaque));
-        findViewById(R.id.chipNormal).setOnClickListener(v ->
-                tilMessage.getEditText().setText(R.string.texte_exemple_normal));
+        findViewById(R.id.chipArnaque).setOnClickListener(v -> {
+            if (tilMessage.getEditText() != null) {
+                tilMessage.getEditText().setText(R.string.texte_exemple_arnaque);
+            }
+        });
+        findViewById(R.id.chipNormal).setOnClickListener(v -> {
+            if (tilMessage.getEditText() != null) {
+                tilMessage.getEditText().setText(R.string.texte_exemple_normal);
+            }
+        });
 
         // ViewModel
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
@@ -94,11 +95,32 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
         });
+        com.google.android.material.chip.Chip chipServeur = findViewById(R.id.chipServeur);
+        viewModel.getEtatServeur().observe(this, etatRes -> {
+            if (etatRes == null || chipServeur == null) return;
+            switch (etatRes.etat) {
+                case CHARGEMENT:
+                    chipServeur.setText("Vérification...");
+                    chipServeur.setChipBackgroundColor(ColorStateList.valueOf(getColor(R.color.on_primary_20)));
+                    break;
+                case SUCCES:
+                    boolean ok = etatRes.donnees != null && "ok".equalsIgnoreCase(etatRes.donnees.getStatut());
+                    chipServeur.setText(ok ? "API en ligne" : "API dégradée");
+                    chipServeur.setChipBackgroundColor(ColorStateList.valueOf(getColor(ok ? R.color.safe : R.color.warning)));
+                    break;
+                case ERREUR:
+                    chipServeur.setText("API hors ligne");
+                    chipServeur.setChipBackgroundColor(ColorStateList.valueOf(getColor(R.color.danger)));
+                    break;
+            }
+        });
+
 
         btnAnalyser.setOnClickListener(v -> lancerAnalyse());
     }
 
     private void lancerAnalyse() {
+        if (tilMessage.getEditText() == null) return;
         String texte = tilMessage.getEditText().getText().toString().trim();
         if (texte.isEmpty()) {
             tilMessage.setError(getString(R.string.erreur_vide));
@@ -154,7 +176,9 @@ public class MainActivity extends AppCompatActivity {
         ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) {
             ClipData.Item item = cm.getPrimaryClip().getItemAt(0);
-            tilMessage.getEditText().setText(item.coerceToText(this));
+            if (tilMessage.getEditText() != null) {
+                tilMessage.getEditText().setText(item.coerceToText(this));
+            }
         } else {
             Snackbar.make(findViewById(R.id.racine), R.string.presse_papiers_vide,
                     Snackbar.LENGTH_SHORT).show();
@@ -165,6 +189,14 @@ public class MainActivity extends AppCompatActivity {
         InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
         if (imm != null && getCurrentFocus() != null) {
             imm.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (viewModel != null) {
+            viewModel.verifierServeur();
         }
     }
 }

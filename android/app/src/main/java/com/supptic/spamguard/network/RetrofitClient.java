@@ -13,7 +13,7 @@ public final class RetrofitClient {
      * 10.0.2.2 = l'ordinateur hôte vu depuis l'émulateur Android.
      * Téléphone réel (même Wi-Fi) : remplacer par l'IP du PC, ex. "http://192.168.1.20:8000/".
      */
-    public static final String BASE_URL = "http://10.0.2.2:8000/";
+    private static final String BASE_URL = "https://spamguard.sikapal.org/";
 
     private static ApiService api;
 

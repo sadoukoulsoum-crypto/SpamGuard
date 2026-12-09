@@ -6,6 +6,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.google.gson.JsonParser;
 import com.supptic.spamguard.model.Analyse;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.model.InfosModele;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.model.RequeteAnalyse;
@@ -78,5 +79,9 @@ public class AnalyseRepository {
         } catch (Exception e) {
             return "Erreur " + response.code();
         }
+    }
+
+    public void verifierServeur(Rappel<EtatServeur> rappel) {
+        executer(api.verifierServeur(), rappel);
     }
 }
