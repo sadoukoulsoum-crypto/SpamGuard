@@ -37,7 +37,7 @@ L'émulateur joint l'API du PC par `http://10.0.2.2:8000/`. Sur un téléphone r
 
 | Analyse (arnaque) | Analyse (fiable) | Historique | Modèle |
 |---|---|---|---|
-| ![](captures/spam.png) | ![](captures/fiable.png) | ![](captures/historique.png) | ![](captures/modele.png) |
+| ![](captures/spam.jpeg) | ![](captures/fiable.jpeg) | ![](captures/historique.jpeg) | ![](captures/modele.jpeg) |
 
 ## Données
 
